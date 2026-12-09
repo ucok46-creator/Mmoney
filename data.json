@@ -1,0 +1,194 @@
+{
+  "users": [
+    {
+      "nama": "Budi",
+      "email": "budi123.com",
+      "data": {
+        "tema": "terang",
+        "dompetAktif": 31,
+        "dompet": [
+          {
+            "id": 31,
+            "nama": "Dompet Budi",
+            "ikon": "dompet",
+            "warna": "mint",
+            "saldo": 0
+          }
+        ],
+        "transaksi": [],
+        "tagihan": [],
+        "target": [],
+        "kategori": {
+          "out": [
+            "Makan & minuman",
+            "Transportasi",
+            "Belanja",
+            "Tagihan",
+            "Hiburan",
+            "Bioskop"
+          ],
+          "in": [
+            "Gaji",
+            "Freelance",
+            "Bisnis",
+            "Bonus",
+            "Penjualan",
+            "Hadiah"
+          ]
+        }
+      }
+    },
+    {
+      "nama": "Jarvis",
+      "email": "jarvis123.com",
+      "data": {
+        "tema": "terang",
+        "dompetAktif": 41,
+        "dompet": [
+          {
+            "id": 41,
+            "nama": "Dompet Jarvis",
+            "ikon": "dompet",
+            "warna": "lilac",
+            "saldo": 0
+          }
+        ],
+        "transaksi": [],
+        "tagihan": [],
+        "target": [],
+        "kategori": {
+          "out": [
+            "Makan & minuman",
+            "Transportasi",
+            "Belanja",
+            "Tagihan",
+            "Hiburan",
+            "Bioskop"
+          ],
+          "in": [
+            "Gaji",
+            "Freelance",
+            "Bisnis",
+            "Bonus",
+            "Penjualan",
+            "Hadiah"
+          ]
+        }
+      }
+    },
+    {
+      "nama": "Andi",
+      "email": "andi123.com",
+      "data": {
+        "tema": "terang",
+        "dompetAktif": 51,
+        "dompet": [
+          {
+            "id": 51,
+            "nama": "Dompet Andi",
+            "ikon": "dompet",
+            "warna": "biru",
+            "saldo": 0
+          }
+        ],
+        "transaksi": [],
+        "tagihan": [],
+        "target": [],
+        "kategori": {
+          "out": [
+            "Makan & minuman",
+            "Transportasi",
+            "Belanja",
+            "Tagihan",
+            "Hiburan",
+            "Bioskop"
+          ],
+          "in": [
+            "Gaji",
+            "Freelance",
+            "Bisnis",
+            "Bonus",
+            "Penjualan",
+            "Hadiah"
+          ]
+        }
+      }
+    },
+    {
+      "nama": "tony",
+      "email": "tony123.com",
+      "data": {
+        "tema": "terang",
+        "dompetAktif": 61,
+        "dompet": [
+          {
+            "id": 61,
+            "nama": "Dompet tony",
+            "ikon": "dompet",
+            "warna": "pink",
+            "saldo": 0
+          }
+        ],
+        "transaksi": [],
+        "tagihan": [],
+        "target": [],
+        "kategori": {
+          "out": [
+            "Makan & minuman",
+            "Transportasi",
+            "Belanja",
+            "Tagihan",
+            "Hiburan",
+            "Bioskop"
+          ],
+          "in": [
+            "Gaji",
+            "Freelance",
+            "Bisnis",
+            "Bonus",
+            "Penjualan",
+            "Hadiah"
+          ]
+        }
+      }
+    },
+    {
+      "nama": "Raka",
+      "email": "raka123.com",
+      "data": {
+        "tema": "terang",
+        "dompetAktif": 71,
+        "dompet": [
+          {
+            "id": 71,
+            "nama": "Dompet Raka",
+            "ikon": "dompet",
+            "warna": "kuning",
+            "saldo": 0
+          }
+        ],
+        "transaksi": [],
+        "tagihan": [],
+        "target": [],
+        "kategori": {
+          "out": [
+            "Makan & minuman",
+            "Transportasi",
+            "Belanja",
+            "Tagihan",
+            "Hiburan",
+            "Bioskop"
+          ],
+          "in": [
+            "Gaji",
+            "Freelance",
+            "Bisnis",
+            "Bonus",
+            "Penjualan",
+            "Hadiah"
+          ]
+        }
+      }
+    }
+  ]
+}

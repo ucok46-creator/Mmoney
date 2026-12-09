@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mmoney</title>
+  <!-- Font dari Google Fonts (butuh internet) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Kalam:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+
+  <!-- Tiap <section class="screen"> itu satu layar. JavaScript nampilin satu layar, sisanya disembunyiin. -->
+
+  <!-- ========== MASUK DENGAN EMAIL ========== -->
+  <section class="screen hidden email-screen" id="email">
+    <div class="top-row email-top">
+      <div class="email-brand" aria-label="Mmoney">
+        <img src="logo.png" alt="Logo Mmoney">
+      </div>
+    </div>
+
+    <div class="email-content">
+      <div class="login-intro email-intro">
+        <h1 class="kalam">Masuk dengan email</h1>
+        <p class="muted desc">Masukkan alamat email yang terhubung dengan akun Mmoney kamu.</p>
+      </div>
+
+      <div class="email-field-wrap">
+        <label class="field-label label" for="email-input">Alamat email</label>
+        <input class="field email-field" id="email-input" type="text"
+          name="mmoney-account-key" autocomplete="off" autocapitalize="none"
+          autocorrect="off" spellcheck="false" inputmode="email"
+          aria-label="Alamat email akun Mmoney">
+      </div>
+
+      <p class="muted email-hint" id="email-hint">Gunakan email yang admin sediakan.</p>
+      <button class="label btn btn-dark email-submit" id="btn-email-lanjut">Lanjutkan</button>
+    </div>
+  </section>
+
+  <!-- ========== BERANDA ========== -->
+  <section class="screen hidden" id="home">
+    <header class="home-header">
+      <div>
+        <p class="label muted small" id="home-date"></p>
+        <p class="kalam greet" id="home-greet"></p>
+      </div>
+      <button class="avatar" id="btn-avatar" aria-label="Buka akun"></button>
+    </header>
+
+    <div class="balance">
+      <div class="balance-top label">
+        <span class="light small-10">SALDO DOMPET</span>
+        <span class="small" id="home-wallet-top"></span>
+      </div>
+      <p class="label balance-amount" id="home-balance"></p>
+      <div class="row"><span class="light">Pemasukan bulan ini</span><span class="label income" id="home-income"></span></div>
+      <div class="row"><span class="light">Pengeluaran bulan ini</span><span class="label expense" id="home-expense"></span></div>
+    </div>
+
+    <div class="heading">
+      <h2 class="kalam">Atur dompet</h2>
+      <button class="label link" id="btn-kelola">Kelola →</button>
+    </div>
+    <div class="card wallet-picker" id="home-picker"></div>
+
+    <div class="heading">
+      <h2 class="kalam">Target tabungan</h2>
+      <button class="label link" id="btn-lihat-target">Lihat semua →</button>
+    </div>
+    <div class="targets" id="home-targets"></div>
+
+    <h2 class="kalam">Kalender tagihan</h2>
+    <div class="calendar">
+      <div class="cal-top">
+        <span class="cal-title" id="cal-title"></span>
+        <span class="cal-arrows">
+          <button id="cal-prev" aria-label="Bulan sebelumnya">‹</button>
+          <button id="cal-next" aria-label="Bulan berikutnya">›</button>
+        </span>
+      </div>
+      <div class="cal-grid label muted-2"><span>MIN</span><span>SEN</span><span>SEL</span><span>RAB</span><span>KAM</span><span>JUM</span><span>SAB</span></div>
+      <div class="cal-grid cal-days" id="cal-days"></div>
+    </div>
+  </section>
+
+  <!-- ========== TAGIHAN ========== -->
+  <section class="screen hidden" id="bills">
+    <div class="title-row">
+      <h1 class="kalam title">Tagihan</h1>
+      <button class="label link" id="btn-tambah-tagihan">+ Tambah</button>
+    </div>
+    <div class="summary lilac">
+      <p class="label small-10">TOTAL TAGIHAN BULAN INI</p>
+      <p class="label summary-amount" id="bill-total"></p>
+      <p id="bill-count"></p>
+    </div>
+    <h2 class="kalam" id="bill-heading"></h2>
+    <div id="bill-list" class="list"></div>
+  </section>
+
+  <!-- ========== STATISTIK ========== -->
+  <section class="screen hidden" id="stats">
+    <div class="title-row">
+      <h1 class="kalam title">Statistik</h1>
+      <span class="label muted small" id="stats-month"></span>
+    </div>
+    <div class="tabs">
+      <button class="tab label active" id="stats-tab-out">Pengeluaran</button>
+      <button class="tab label" id="stats-tab-in">Pemasukan</button>
+    </div>
+    <div class="balance">
+      <p class="light label small-10" id="stats-total-label"></p>
+      <p class="label balance-amount" id="stats-total"></p>
+      <p class="label income small" id="stats-delta"></p>
+    </div>
+    <h2 class="kalam">Ke mana uangmu pergi?</h2>
+    <div id="stats-list" class="list"></div>
+    <div class="summary yellow">
+      <p class="label small-10">INSIGHT BULAN INI</p>
+      <p id="stats-insight"></p>
+    </div>
+  </section>
+
+  <!-- ========== TARGET TABUNGAN ========== -->
+  <section class="screen hidden" id="targets">
+    <div class="title-row">
+      <h1 class="kalam title">Target tabungan</h1>
+      <button class="label link" id="btn-buat-target">+ Buat target</button>
+    </div>
+    <div class="summary mintbg">
+      <p class="label small-10">TOTAL TERKUMPUL</p>
+      <p class="label summary-amount" id="target-total"></p>
+      <p>Dari semua target aktif</p>
+    </div>
+    <div id="target-list" class="list"></div>
+  </section>
+
+  <!-- ========== KELOLA DOMPET ========== -->
+  <section class="screen hidden" id="wallets">
+    <button class="label link-btn back" id="btn-wallets-back">← Kembali</button>
+    <h1 class="kalam title">Kelola dompet</h1>
+    <p class="muted desc">Pilih dompet aktif atau ubah isinya.</p>
+    <div class="balance">
+      <p class="light label small-10">TOTAL SALDO SEMUA DOMPET</p>
+      <p class="label balance-amount" id="wallets-total"></p>
+    </div>
+    <p class="label muted small-10">DAFTAR DOMPET</p>
+    <div id="wallets-list" class="list"></div>
+    <button class="label btn btn-light dashed" id="btn-tambah-dompet">+ Tambah dompet</button>
+  </section>
+
+  <!-- ========== TAMBAH / EDIT DOMPET ========== -->
+  <section class="screen hidden" id="wallet-form">
+    <button class="label link-btn back" id="btn-wf-back">← Kembali</button>
+    <h1 class="kalam title" id="wf-title"></h1>
+    <p class="muted desc">Isi nama dan saldo dompetmu.</p>
+    <label class="field-label label">NAMA DOMPET</label>
+    <input class="field" id="wf-name" type="text" placeholder="Contoh: Tabungan harian">
+    <label class="field-label label">SALDO</label>
+    <input class="field uang big" id="wf-saldo" type="text" inputmode="numeric" placeholder="Rp 0">
+    <label class="field-label label">IKON</label>
+    <div class="icon-row" id="wf-icons"></div>
+    <label class="field-label label">WARNA</label>
+    <div class="swatch-row" id="wf-colors"></div>
+    <p class="error" id="wf-error"></p>
+    <button class="label btn btn-dark" id="btn-wf-simpan">Simpan dompet</button>
+    <button class="label link-btn danger hidden" id="btn-wf-hapus">Hapus dompet ini</button>
+  </section>
+
+  <!-- ========== BUAT TARGET TABUNGAN ========== -->
+  <section class="screen hidden" id="target-form">
+    <div class="title-row">
+      <button class="label link-btn back" id="btn-tf-back">‹ Kembali</button>
+    </div>
+    <h1 class="kalam title">Buat target</h1>
+    <p class="muted">Pilih kategori atau tulis target sendiri.</p>
+    <label class="field-label label">KATEGORI</label>
+    <div class="chips" id="tf-kategori"></div>
+    <label class="field-label label">ATAU BUAT TARGET SENDIRI</label>
+    <input class="field" id="tf-nama" type="text" placeholder="Contoh: Beli kamera">
+    <label class="field-label label">NOMINAL TARGET</label>
+    <input class="field uang big" id="tf-nominal" type="text" inputmode="numeric" placeholder="Rp 0">
+    <label class="field-label label">WARNA AKSEN</label>
+    <div class="swatch-row" id="tf-colors"></div>
+    <p class="error" id="tf-error"></p>
+    <button class="label btn btn-dark" id="btn-tf-simpan">Simpan target</button>
+  </section>
+
+  <!-- ========== AKUN ========== -->
+  <section class="screen hidden" id="profile">
+    <div class="title-row">
+      <h1 class="kalam title">Akun kamu</h1>
+      <button class="close" id="btn-profile-close" aria-label="Tutup">✕</button>
+    </div>
+    <div class="card">
+      <div class="profile-row">
+        <div class="avatar big-avatar"></div>
+        <div class="profile-info">
+          <p class="label" id="pf-name"></p>
+          <p class="muted" id="pf-email"></p>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:8px">Akun pribadi</p>
+    </div>
+    <p class="label muted small-10">TAMPILAN &amp; AKUN</p>
+    <div class="card menu-list">
+      <button class="menu-item label" id="pf-theme-light"><span>☼ Tema terang</span><span class="menu-state" id="pf-light-state"></span></button>
+      <button class="menu-item label" id="pf-theme-dark"><span>☾ Tema gelap</span><span class="menu-state" id="pf-dark-state"></span></button>
+      <button class="menu-item label" id="pf-settings"><span>⚙ Pengaturan</span><span>›</span></button>
+      <button class="menu-item label" id="pf-account"><span>♙ Pengaturan akun</span><span>›</span></button>
+    </div>
+    <button class="card logout label" id="btn-logout">↪ Keluar dari akun</button>
+  </section>
+
+  <!-- ========== MENU BAWAH ========== -->
+  <nav class="bottom-nav hidden" id="bottom-nav">
+    <button class="nav-item label" data-screen="home"><span class="nav-icon">⌂</span><span class="nav-text">Beranda</span></button>
+    <button class="nav-item label" data-screen="bills"><span class="nav-icon">▣</span><span class="nav-text">Tagihan</span></button>
+    <button class="nav-plus label" id="btn-plus" aria-label="Tambah transaksi">+</button>
+    <button class="nav-item label" data-screen="stats"><span class="nav-icon">◷</span><span class="nav-text">Statistik</span></button>
+    <button class="nav-item label" data-screen="targets"><span class="nav-icon">◎</span><span class="nav-text">Target</span></button>
+  </nav>
+
+  <!-- ========== POP-UP (bottom sheet) ========== -->
+  <div class="overlay hidden" id="overlay">
+
+    <!-- Tambah transaksi -->
+    <div class="sheet hidden" id="sheet-trx">
+      <div class="handle"></div>
+      <div class="sheet-head"><h2 class="kalam">Tambah Transaksi</h2><button class="close" data-tutup>×</button></div>
+      <div class="seg">
+        <button class="label active" id="trx-tab-out">Pengeluaran</button>
+        <button class="label" id="trx-tab-in">Pemasukan</button>
+      </div>
+      <p class="field-label label">PILIH KATEGORI</p>
+      <div class="chips" id="trx-kategori"></div>
+      <button class="label chip-add" id="trx-kelola">+  Kategori</button>
+      <p class="field-label label">NOMINAL</p>
+      <input class="field uang" id="trx-nominal" type="text" inputmode="numeric" placeholder="Rp 0">
+      <p class="field-label label">KETERANGAN (OPSIONAL)</p>
+      <input class="field" id="trx-ket" type="text" placeholder="Contoh: makan siang, ongkos ke kantor...">
+      <p class="field-label label">PILIH DOMPET</p>
+      <select class="field" id="trx-dompet"></select>
+      <p class="field-label label">TANGGAL TRANSAKSI</p>
+      <input class="field" id="trx-tanggal" type="date">
+      <p class="field-label label">CATATAN (OPSIONAL)</p>
+      <textarea class="field" id="trx-catatan" rows="2" placeholder="Tambahkan catatan jika diperlukan..."></textarea>
+      <p class="error" id="trx-error"></p>
+      <button class="label btn btn-dark small-btn" id="trx-simpan">Simpan transaksi</button>
+      <p class="muted small">Pastikan nominal dan dompet yang dipilih sudah benar.</p>
+    </div>
+
+    <!-- Kelola kategori -->
+    <div class="sheet hidden" id="sheet-kat">
+      <div class="handle"></div>
+      <div class="sheet-head center">
+        <button class="close" id="kat-kembali">‹</button>
+        <h2 class="kalam">Kelola Kategori</h2>
+        <span class="close"></span>
+      </div>
+      <p class="muted">Atur kategori pengeluaran dan pemasukanmu.</p>
+      <div class="tabs">
+        <button class="tab label active" id="kat-tab-out">Pengeluaran</button>
+        <button class="tab label" id="kat-tab-in">Pemasukan</button>
+      </div>
+      <p class="field-label label" id="kat-label"></p>
+      <div class="chips" id="kat-list"></div>
+      <hr class="line">
+      <button class="label btn btn-light small-btn" id="kat-tambah">+   Tambah kategori</button>
+      <div class="add-row hidden" id="kat-add-row">
+        <input class="field" id="kat-input" type="text" placeholder="Nama kategori">
+        <button class="label btn btn-dark add-save" id="kat-simpan-baru">Simpan</button>
+      </div>
+      <p class="muted small">Ikon sampah digunakan untuk menghapus kategori.</p>
+    </div>
+
+    <!-- Tambah tagihan -->
+    <div class="sheet hidden" id="sheet-bill">
+      <div class="handle"></div>
+      <div class="sheet-head"><h2 class="kalam">Tambah Tagihan</h2><button class="close" data-tutup>×</button></div>
+      <p class="field-label label">PILIH KATEGORI</p>
+      <div class="chips" id="bill-kategori"></div>
+      <p class="field-label label">KATEGORI LAINNYA</p>
+      <input class="field" id="bill-custom" type="text" placeholder="Tulis nama tagihan sendiri">
+      <p class="field-label label">NOMINAL</p>
+      <input class="field uang big" id="bill-nominal" type="text" inputmode="numeric" placeholder="Rp 0">
+      <p class="field-label label">TANGGAL JATUH TEMPO (SETIAP BULAN)</p>
+      <div class="pick-days" id="bill-hari"></div>
+      <p class="field-label label">CATATAN (OPSIONAL)</p>
+      <textarea class="field" id="bill-catatan" rows="2" placeholder="Tambahkan catatan jika diperlukan..."></textarea>
+      <p class="error" id="bill-error"></p>
+      <button class="label btn btn-dark small-btn" id="bill-simpan">Simpan tagihan</button>
+      <p class="muted small">Tagihan muncul di kalender setiap bulan pada tanggal yang kamu pilih.</p>
+    </div>
+
+    <!-- Tambah saldo tabungan -->
+    <div class="sheet hidden" id="sheet-saldo">
+      <div class="handle"></div>
+      <div class="sheet-head">
+        <div class="saldo-head">
+          <span class="saldo-icon" id="saldo-icon">◎</span>
+          <div><h2 class="kalam" id="saldo-nama"></h2><p class="label muted small-10" id="saldo-kategori"></p></div>
+        </div>
+        <button class="close" data-tutup>×</button>
+      </div>
+      <div class="card saldo-sum">
+        <div class="row">
+          <div><p class="label muted small-10">TERKUMPUL</p><p class="label" id="saldo-terkumpul"></p></div>
+          <div class="right"><p class="label muted small-10">TARGET</p><p class="label" id="saldo-target"></p></div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="saldo-bar"></div></div>
+      </div>
+      <h3 class="kalam">Tambah saldo tabungan</h3>
+      <p class="muted">Uang diambil dari dompet yang kamu pilih.</p>
+      <p class="field-label label">NOMINAL</p>
+      <input class="field uang big" id="saldo-nominal" type="text" inputmode="numeric" placeholder="Rp 0">
+      <p class="field-label label">DOMPET SUMBER</p>
+      <select class="field" id="saldo-dompet"></select>
+      <p class="field-label label">TANGGAL MENABUNG</p>
+      <input class="field" id="saldo-tanggal" type="date">
+      <p class="field-label label">CATATAN (OPSIONAL)</p>
+      <input class="field" id="saldo-catatan" type="text" placeholder="Tambahkan catatan...">
+      <p class="error" id="saldo-error"></p>
+      <div class="saldo-actions">
+        <button class="label btn btn-dark small-btn" id="saldo-simpan">Simpan tabungan</button>
+        <button class="label btn btn-danger small-btn" id="saldo-hapus">Hapus</button>
+      </div>
+    </div>
+
+    <!-- Detail transaksi statistik -->
+    <div class="sheet transaction-detail hidden" id="sheet-detail-trx">
+      <div class="handle"></div>
+      <div class="sheet-head"><h2 class="kalam">Detail transaksi</h2><button class="close" data-tutup>×</button></div>
+      <div class="detail-hero">
+        <p class="field-label label" id="detail-jenis">TOTAL PENGELUARAN</p>
+        <p class="detail-amount" id="detail-nominal">Rp 0</p>
+        <p class="detail-desc" id="detail-ket"></p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-field"><span class="field-label label">TANGGAL</span><span id="detail-tanggal"></span></div>
+        <div class="detail-field"><span class="field-label label">JAM TRANSAKSI</span><span id="detail-jam"></span></div>
+        <div class="detail-field"><span class="field-label label">KATEGORI</span><span id="detail-kategori"></span></div>
+        <div class="detail-field"><span class="field-label label">DARI DOMPET</span><span id="detail-dompet"></span></div>
+        <div class="detail-field detail-wide"><span class="field-label label">CATATAN</span><span id="detail-catatan"></span></div>
+      </div>
+      <div class="detail-actions">
+        <button class="label btn btn-light small-btn" id="detail-hapus">Hapus</button>
+        <button class="label btn btn-dark small-btn" id="detail-edit">Edit transaksi</button>
+      </div>
+    </div>
+
+    <!-- Edit transaksi dari statistik -->
+    <div class="sheet transaction-edit hidden" id="sheet-edit-trx">
+      <div class="handle"></div>
+      <div class="sheet-head"><h2 class="kalam">Edit transaksi</h2><button class="close" data-tutup>×</button></div>
+      <div class="seg">
+        <button class="label active" id="edit-tab-out" type="button">Pengeluaran</button>
+        <button class="label" id="edit-tab-in" type="button">Pemasukan</button>
+      </div>
+      <div class="edit-amount-wrap">
+        <span class="field-label label">NOMINAL</span>
+        <div class="edit-rupiah"><span>Rp</span><input class="uang" id="edit-nominal" type="text" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="edit-grid">
+        <div><span class="field-label label">TANGGAL</span><input class="field" id="edit-tanggal" type="date"></div>
+        <div><span class="field-label label">JAM</span><input class="field" id="edit-jam" type="time" value="11:32"></div>
+      </div>
+      <div><span class="field-label label">KETERANGAN</span><input class="field" id="edit-ket" type="text"></div>
+      <div><span class="field-label label">SUMBER DANA / DOMPET</span><select class="field" id="edit-dompet"></select></div>
+      <div><span class="field-label label">KATEGORI</span><div class="chips edit-chips" id="edit-kategori"></div></div>
+      <div class="detail-actions edit-actions">
+        <button class="label btn btn-light small-btn" id="edit-batal">Batal</button>
+        <button class="label btn btn-dark small-btn" id="edit-simpan">Simpan ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SPLASH ========== -->
+  <section class="screen splash" id="splash">
+    <div class="splash-brand" aria-label="Mmoney">
+      <img src="logo.png" alt="Logo Mmoney">
+    </div>
+    <p class="kalam splash-name">Mmoney</p>
+  </section>
+
+  <div class="toast hidden" id="toast"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
