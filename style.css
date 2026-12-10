@@ -604,6 +604,72 @@ body[data-tema="dark"] .menu-state {
   color: #a9d5c4;
 }
 
+/* Kontras tinggi untuk semua teks/placeholder dalam popup mode gelap. */
+body[data-tema="dark"] .sheet,
+body[data-tema="dark"] .sheet h2,
+body[data-tema="dark"] .sheet h3,
+body[data-tema="dark"] .sheet p,
+body[data-tema="dark"] .sheet span,
+body[data-tema="dark"] .sheet .field-label,
+body[data-tema="dark"] .sheet .muted {
+  color: var(--ink);
+}
+
+body[data-tema="dark"] .sheet .field,
+body[data-tema="dark"] .sheet input,
+body[data-tema="dark"] .sheet textarea,
+body[data-tema="dark"] .sheet select {
+  background: var(--field);
+  color: #f4f7f5;
+  border-color: #6f817d;
+  -webkit-text-fill-color: #f4f7f5;
+}
+
+body[data-tema="dark"] .sheet input::placeholder,
+body[data-tema="dark"] .sheet textarea::placeholder {
+  color: #b4c2be;
+  opacity: 1;
+  -webkit-text-fill-color: #b4c2be;
+}
+
+body[data-tema="dark"] .sheet select option {
+  background: var(--field);
+  color: #f4f7f5;
+}
+
+body[data-tema="dark"] .chip {
+  color: #17252a !important;
+}
+
+body[data-tema="dark"] .chip.selected {
+  color: #17252a !important;
+  outline: 2px solid #b9dfcf;
+}
+
+body[data-tema="dark"] .chip-add {
+  color: #eef3ef !important;
+  background: #223136;
+  border-color: #6f817d;
+}
+
+body[data-tema="dark"] .seg button {
+  color: #eef3ef;
+}
+
+body[data-tema="dark"] .seg button.active {
+  color: #ffffff;
+}
+
+body[data-tema="dark"] .close {
+  color: #dce8e4;
+}
+
+body[data-tema="dark"] .detail-hero,
+body[data-tema="dark"] .detail-hero .detail-desc,
+body[data-tema="dark"] .detail-hero .field-label {
+  color: #eef3ef;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .overlay,
   .sheet,
