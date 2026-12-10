@@ -419,7 +419,7 @@ function renderTarget() {
         '<div class="item-top"><span class="item-name" style="font-size:14px">' + esc(t.nama) + '</span><span>' + persen + '%</span></div>' +
         '<span class="item-amount big22">' + rupiah(t.terkumpul) + '</span>' +
         '<div class="bar"><div class="bar-fill" style="width:' + persen + '%;background:' + WARNA[t.warna].bg + '"></div></div>' +
-        '<span class="muted small" style="font-family:\'Patrick Hand\',sans-serif;font-weight:400;font-size:12px">Target ' + rupiah(t.tujuan) + '</span>' +
+        '<span class="muted small" style="font-size:12px">Target ' + rupiah(t.tujuan) + '</span>' +
       '</button>';
   });
   $('target-list').innerHTML = html || '<p class="muted empty">Belum ada target. Tekan "+ Buat target".</p>';

@@ -449,3 +449,131 @@ textarea.field { padding: 8px 12px; resize: none; }
 }
 
 #home-targets .target { cursor: pointer; }
+
+/* Font default sistem untuk tampilan yang konsisten di web, Vercel, dan APK. */
+body,
+button,
+input,
+select,
+textarea,
+.kalam,
+.label,
+.error,
+.cal-title,
+.cal-days,
+.item-top,
+.item-amount,
+.toast,
+.brand-mini,
+.email-intro .desc,
+.email-hint,
+.email-note,
+.detail-amount,
+.edit-rupiah,
+.edit-rupiah input {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+body,
+.kalam,
+.label {
+  font-weight: 400;
+}
+
+/* Kontras mode gelap: layar login, field, chip, dan kartu tidak boleh tetap terang. */
+body[data-tema="dark"] .email-screen {
+  background: var(--bg);
+}
+
+body[data-tema="dark"] .email-field {
+  background: var(--field);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+body[data-tema="dark"] .chip,
+body[data-tema="dark"] .chip-add,
+body[data-tema="dark"] .icon-pick,
+body[data-tema="dark"] .wallet,
+body[data-tema="dark"] .detail-field,
+body[data-tema="dark"] .tabs,
+body[data-tema="dark"] .seg {
+  color: var(--ink);
+}
+
+body[data-tema="dark"] .chip,
+body[data-tema="dark"] .chip-add,
+body[data-tema="dark"] .icon-pick,
+body[data-tema="dark"] .detail-field {
+  background: var(--field);
+}
+
+body[data-tema="dark"] .icon-pick.selected,
+body[data-tema="dark"] .wallet.selected,
+body[data-tema="dark"] .wallet-card.selected,
+body[data-tema="dark"] .tab.active {
+  background: var(--mint);
+  color: var(--green);
+}
+
+body[data-tema="dark"] .seg button {
+  background: var(--field);
+  color: var(--ink);
+}
+
+body[data-tema="dark"] .seg button.active {
+  background: var(--dark);
+  color: #fff;
+}
+
+body[data-tema="dark"] .muted-2,
+body[data-tema="dark"] .tab,
+body[data-tema="dark"] .nav-item {
+  color: var(--muted);
+}
+
+body[data-tema="dark"] .bottom-nav,
+body[data-tema="dark"] .sheet,
+body[data-tema="dark"] .overlay {
+  border-color: var(--line);
+}
+
+body[data-tema="dark"] .target,
+body[data-tema="dark"] .summary,
+body[data-tema="dark"] .edit-amount-wrap {
+  color: #17252a;
+}
+
+body[data-tema="dark"] .target .muted {
+  color: #4d5d62;
+}
+
+body[data-tema="dark"] .wallet.selected,
+body[data-tema="dark"] .wallet-card.selected,
+body[data-tema="dark"] .icon-pick.selected {
+  background: #345b55;
+  color: #ffffff;
+  border-color: #83b6a4;
+}
+
+body[data-tema="dark"] .wallet.selected .wallet-icon,
+body[data-tema="dark"] .wallet-card.selected .wallet-icon {
+  color: #d9eee5 !important;
+}
+
+body[data-tema="dark"] .wallet.selected .muted,
+body[data-tema="dark"] .wallet-card.selected .muted {
+  color: #d9eee5;
+}
+
+body[data-tema="dark"] .nav-item.active {
+  background: #345b55;
+  color: #d9eee5;
+}
+
+body[data-tema="dark"] .link,
+body[data-tema="dark"] .link-btn,
+body[data-tema="dark"] .edit,
+body[data-tema="dark"] .menu-state {
+  color: #a9d5c4;
+}
