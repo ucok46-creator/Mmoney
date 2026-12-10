@@ -555,11 +555,40 @@ function setTema(tema) {
 
 // ===== 5. POP-UP =====
 function bukaSheet(id) {
-  $('overlay').classList.remove('hidden');
-  document.querySelectorAll('.sheet').forEach(function (s) { s.classList.add('hidden'); });
-  $(id).classList.remove('hidden');
+  const overlay = $('overlay');
+  overlay.classList.remove('hidden', 'closing');
+  overlay.classList.add('open');
+
+  document.querySelectorAll('.sheet').forEach(function (s) {
+    s.classList.remove('sheet-open');
+    s.classList.add('hidden');
+  });
+
+  const sheet = $(id);
+  sheet.classList.remove('hidden');
+  void sheet.offsetWidth;
+  sheet.classList.add('sheet-open');
 }
-function tutupSheet() { $('overlay').classList.add('hidden'); }
+
+function tutupSheet() {
+  const overlay = $('overlay');
+  if (overlay.classList.contains('hidden')) return;
+
+  overlay.classList.remove('open');
+  overlay.classList.add('closing');
+  document.querySelectorAll('.sheet').forEach(function (s) {
+    s.classList.remove('sheet-open');
+  });
+
+  window.clearTimeout(overlay._mmoneyCloseTimer);
+  overlay._mmoneyCloseTimer = window.setTimeout(function () {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('closing');
+    document.querySelectorAll('.sheet').forEach(function (s) {
+      s.classList.add('hidden');
+    });
+  }, 240);
+}
 
 // Isi <select> dompet
 function isiPilihanDompet(idSelect, terpilihId) {

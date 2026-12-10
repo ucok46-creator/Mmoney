@@ -204,11 +204,39 @@ textarea.field { padding: 8px 12px; resize: none; }
 .nav-plus { width: 44px; height: 44px; border-radius: 22px; background: var(--green); color: #fff; font-size: 28px; line-height: 1; border: 1.5px solid var(--line); }
 
 /* Pop-up */
-.overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center; background: rgba(23,37,42,.48); }
+.overlay {
+  position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center; background: rgba(23,37,42,.48);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+  backdrop-filter: blur(0);
+}
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease, visibility 0s;
+  backdrop-filter: blur(2px);
+}
 .sheet {
   position: relative; display: flex; flex-direction: column; gap: 7px;
   width: min(393px, 100%); max-height: 92vh; overflow-y: auto;
   padding: 30px 40px 28px; background: var(--card); border: 1.15px solid var(--line); border-radius: 28px 28px 0 0;
+  opacity: 0;
+  transform: translateY(28px) scale(.985);
+  will-change: transform, opacity;
+  transition:
+    transform 320ms cubic-bezier(.22, 1, .36, 1),
+    opacity 220ms ease;
+}
+.sheet.sheet-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.overlay.closing .sheet.sheet-open {
+  opacity: 0;
+  transform: translateY(24px) scale(.985);
 }
 .handle { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 73px; height: 5px; border-radius: 99px; background: #d5d8d3; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; min-height: 34px; }
@@ -448,8 +476,6 @@ textarea.field { padding: 8px 12px; resize: none; }
   .splash.leaving { animation: none; }
 }
 
-#home-targets .target { cursor: pointer; }
-
 /* Font default sistem untuk tampilan yang konsisten di web, Vercel, dan APK. */
 body,
 button,
@@ -576,4 +602,15 @@ body[data-tema="dark"] .link-btn,
 body[data-tema="dark"] .edit,
 body[data-tema="dark"] .menu-state {
   color: #a9d5c4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .sheet,
+  .splash-brand,
+  .splash-name,
+  .splash.leaving {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
 }
