@@ -226,7 +226,12 @@ function galat(idElemen, pesan) { $(idElemen).textContent = pesan; }
 const LAYAR_UTAMA = ['home', 'bills', 'stats', 'targets'];
 let layarAktif = 'splash';
 
-function tampilkanLayar(id) {
+function stateMmoney(kind, id) {
+  return { mmoney: { kind: kind, id: id } };
+}
+
+function tampilkanLayar(id, opsi) {
+  opsi = opsi || {};
   layarAktif = id;
   document.querySelectorAll('.screen').forEach(function (s) { s.classList.add('hidden'); });
   $(id).classList.remove('hidden');
@@ -236,6 +241,20 @@ function tampilkanLayar(id) {
   });
   gambarUlang();
   window.scrollTo(0, 0);
+
+  if (opsi.replace) {
+    history.replaceState(stateMmoney('screen', id), '', '#screen=' + id);
+  } else if (opsi.push !== false) {
+    history.pushState(stateMmoney('screen', id), '', '#screen=' + id);
+  }
+}
+
+function kembaliLayar(idFallback) {
+  if (history.state && history.state.mmoney && history.state.mmoney.kind === 'screen') {
+    history.back();
+  } else {
+    tampilkanLayar(idFallback || 'home', { push: true });
+  }
 }
 
 // Gambar ulang layar yang lagi tampil (dipanggil setelah data berubah)
@@ -554,13 +573,15 @@ function setTema(tema) {
 }
 
 // ===== 5. POP-UP =====
-function bukaSheet(id) {
+function bukaSheet(id, opsi) {
+  opsi = opsi || {};
   const overlay = $('overlay');
   overlay.classList.remove('hidden', 'closing');
   overlay.classList.add('open');
 
   document.querySelectorAll('.sheet').forEach(function (s) {
-    s.classList.remove('sheet-open');
+    s.classList.remove('sheet-open', 'dragging');
+    s.style.transform = '';
     s.classList.add('hidden');
   });
 
@@ -568,26 +589,90 @@ function bukaSheet(id) {
   sheet.classList.remove('hidden');
   void sheet.offsetWidth;
   sheet.classList.add('sheet-open');
+
+  if (opsi.push !== false) history.pushState(stateMmoney('sheet', id), '', '#popup=' + id);
 }
 
-function tutupSheet() {
+function tutupSheetTanpaRiwayat() {
   const overlay = $('overlay');
   if (overlay.classList.contains('hidden')) return;
 
   overlay.classList.remove('open');
   overlay.classList.add('closing');
   document.querySelectorAll('.sheet').forEach(function (s) {
-    s.classList.remove('sheet-open');
+    s.classList.remove('sheet-open', 'dragging');
+    s.style.transform = '';
   });
 
   window.clearTimeout(overlay._mmoneyCloseTimer);
   overlay._mmoneyCloseTimer = window.setTimeout(function () {
     overlay.classList.add('hidden');
     overlay.classList.remove('closing');
-    document.querySelectorAll('.sheet').forEach(function (s) {
-      s.classList.add('hidden');
-    });
+    document.querySelectorAll('.sheet').forEach(function (s) { s.classList.add('hidden'); });
   }, 240);
+}
+
+function tutupSheet() {
+  const overlay = $('overlay');
+  if (overlay.classList.contains('hidden')) return;
+
+  if (history.state && history.state.mmoney && history.state.mmoney.kind === 'sheet') {
+    history.back();
+  } else {
+    tutupSheetTanpaRiwayat();
+  }
+}
+
+// Geser bottom sheet ke bawah untuk menutup; geser ke atas untuk memperluas.
+function pasangGeserSheet() {
+  document.querySelectorAll('.sheet').forEach(function (sheet) {
+    let mulaiY = 0;
+    let geserY = 0;
+    let aktif = false;
+
+    sheet.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      mulaiY = e.touches[0].clientY;
+      geserY = 0;
+      aktif = sheet.scrollTop <= 2;
+    }, { passive: true });
+
+    sheet.addEventListener('touchmove', function (e) {
+      if (!aktif || e.touches.length !== 1) return;
+      geserY = e.touches[0].clientY - mulaiY;
+
+      if (geserY > 0) {
+        sheet.classList.add('dragging');
+        sheet.style.transform = 'translateY(' + Math.min(geserY, 260) + 'px)';
+      } else if (geserY < -18) {
+        sheet.classList.add('dragging');
+        sheet.style.transform = 'translateY(' + Math.max(geserY, -120) + 'px)';
+      }
+    }, { passive: false });
+
+    sheet.addEventListener('touchend', function () {
+      if (!aktif) return;
+      sheet.classList.remove('dragging');
+      if (geserY > 90) {
+        sheet.style.transform = 'translateY(100%)';
+        window.setTimeout(tutupSheet, 120);
+      } else if (geserY < -55) {
+        sheet.style.transform = '';
+        sheet.classList.add('sheet-expanded');
+      } else {
+        sheet.style.transform = '';
+      }
+      aktif = false;
+    }, { passive: true });
+
+    // marker
+    sheet.addEventListener('touchcancel', function () {
+      if (!aktif) return;
+      sheet.classList.remove('dragging');
+      sheet.style.transform = '';
+      aktif = false;
+    }, { passive: true });
+  });
 }
 
 // Isi <select> dompet
@@ -651,6 +736,23 @@ function hapusDetailTransaksi() { const t = data.transaksi.find(function (x) { r
 
 // Pasang tombol
 function pasang() {
+  window.addEventListener('popstate', function (event) {
+    const state = event.state && event.state.mmoney ? event.state.mmoney : null;
+
+    if (state && state.kind === 'sheet') {
+      bukaSheet(state.id, { push: false });
+      return;
+    }
+
+    if (!$('overlay').classList.contains('hidden')) {
+      tutupSheetTanpaRiwayat();
+    }
+
+    if (state && state.kind === 'screen') {
+      tampilkanLayar(state.id, { replace: true });
+    }
+  });
+
   function masuk(akun) {
     const akunAktif = akunDenganDataLokal(akun);
     data = buatDataAkun(akunAktif);
@@ -695,7 +797,7 @@ function pasang() {
 
   $('detail-edit').addEventListener('click', bukaEditTransaksi);
   $('detail-hapus').addEventListener('click', hapusDetailTransaksi);
-  $('edit-batal').addEventListener('click', function () { bukaDetailTransaksi(editTransaksiId); });
+  $('edit-batal').addEventListener('click', function () { history.back(); });
   $('edit-simpan').addEventListener('click', simpanEditTransaksi);
   $('edit-kategori').addEventListener('click', function (e) {
     const chip = e.target.closest('.chip');
@@ -721,7 +823,7 @@ function pasang() {
   $('trx-simpan').addEventListener('click', simpanTransaksi);
 
   // Kelola kategori
-  $('kat-kembali').addEventListener('click', function () { bukaSheet('sheet-trx'); });
+  $('kat-kembali').addEventListener('click', function () { history.back(); });
   $('kat-tab-out').addEventListener('click', function () { katJenis = 'out'; renderKelolaKategori(); });
   $('kat-tab-in').addEventListener('click', function () { katJenis = 'in'; renderKelolaKategori(); });
   $('kat-tambah').addEventListener('click', function () {
@@ -785,7 +887,7 @@ function pasang() {
   });
   $('saldo-simpan').addEventListener('click', simpanSaldo);
   $('saldo-hapus').addEventListener('click', hapusTargetDariSaldo);
-  $('btn-tf-back').addEventListener('click', function () { tampilkanLayar('targets'); });
+  $('btn-tf-back').addEventListener('click', function () { kembaliLayar('targets'); });
   $('tf-kategori').addEventListener('click', function (e) {
     const chip = e.target.closest('[data-kat]');
     if (!chip) return;
@@ -802,7 +904,7 @@ function pasang() {
   $('btn-tf-simpan').addEventListener('click', simpanTarget);
 
   // Dompet
-  $('btn-wallets-back').addEventListener('click', function () { tampilkanLayar('home'); });
+  $('btn-wallets-back').addEventListener('click', function () { kembaliLayar('home'); });
   $('wallets-list').addEventListener('click', function (e) {
     const edit = e.target.closest('[data-edit]');
     if (edit) return bukaFormDompet(Number(edit.dataset.edit));
@@ -814,7 +916,7 @@ function pasang() {
     renderHome();
     toast('Dompet aktif diperbarui');
   });
-  $('btn-wf-back').addEventListener('click', function () { tampilkanLayar('wallets'); });
+  $('btn-wf-back').addEventListener('click', function () { kembaliLayar('wallets'); });
   $('wf-icons').addEventListener('click', function (e) {
     const ikon = e.target.closest('[data-ikon]');
     if (!ikon) return;
@@ -831,7 +933,7 @@ function pasang() {
   $('btn-wf-hapus').addEventListener('click', hapusDompet);
 
   // Akun
-  $('btn-profile-close').addEventListener('click', function () { tampilkanLayar('home'); });
+  $('btn-profile-close').addEventListener('click', function () { kembaliLayar('home'); });
   $('pf-theme-light').addEventListener('click', function () { setTema('terang'); });
   $('pf-theme-dark').addEventListener('click', function () { setTema('gelap'); });
   $('pf-settings').addEventListener('click', function () {
@@ -855,7 +957,7 @@ function pasang() {
     document.body.dataset.tema = 'light';
     $('email-input').value = '';
     $('email-input').setAttribute('autocomplete', 'off');
-    tampilkanLayar('email');
+    tampilkanLayar('email', { replace: true });
   });
 
   document.addEventListener('input', function (e) {
@@ -879,10 +981,11 @@ function pasang() {
 
   document.body.dataset.tema = data.tema === 'gelap' ? 'dark' : 'light';
   pasang();
+  pasangGeserSheet();
   const emailInput = $('email-input');
   emailInput.value = '';
   emailInput.setAttribute('autocomplete', 'off');
-  tampilkanLayar('splash');
+  tampilkanLayar('splash', { replace: true });
   setTimeout(function () {
     const splash = $('splash');
     splash.classList.add('leaving');
@@ -891,7 +994,7 @@ function pasang() {
         $('email-input').value = '';
         $('email-input').setAttribute('autocomplete', 'off');
       }
-      tampilkanLayar(akunSesi ? 'home' : 'email');
+      tampilkanLayar(akunSesi ? 'home' : 'email', { replace: true });
     }, 350);
   }, 1400);
 })();

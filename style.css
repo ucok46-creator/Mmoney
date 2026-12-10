@@ -680,3 +680,3307 @@ body[data-tema="dark"] .detail-hero .field-label {
     animation: none !important;
   }
 }
+
+/* Drag and expanded sheet styles */
+.sheet {
+  padding: 30px 40px 28px;
+}
+
+.sheet.dragging {
+  opacity: 0.9;
+  transform: translateY(4px) scale(1);
+}
+
+.sheet.expanded {
+  border-radius: 28px;
+  height: 100vh;
+  max-height: none;
+  padding: 40px 24px 32px;
+}
+
+.sheet.expanded .handle {
+  display: none;
+}
+
+.sheet.expanded .sheet-head {
+  display: none;
+}
+
+.sheet.expanded .saldo-head {
+  margin-bottom: 24px;
+}
+
+.sheet.expanded .detail-grid {
+  grid-template-columns: 1fr;
+}
+
+.sheet.expanded .detail-field {
+  border: none;
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.sheet.expanded .edit-actions {
+  grid-template-columns: 1fr;
+}
+
+.sheet.expanded .edit-actions .btn {
+  width: 100%;
+}
+
+.sheet.expanded .close {
+  display: block;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sheet.expanded .close:hover {
+  color: var(--green);
+}
+
+.sheet.expanded .saldo-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+}
+
+.sheet.expanded .saldo-sum {
+  font-size: 32px;
+}
+
+.sheet.expanded .detail-hero {
+  padding: 18px 16px;
+  border-radius: 12px;
+}
+
+.sheet.expanded .detail-desc {
+  display: none;
+}
+
+.sheet.expanded .field-label {
+  display: none;
+}
+
+.sheet.expanded .muted {
+  display: none;
+}
+
+.sheet.expanded .item {
+  padding: 12px 0;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+
+
+/* ===== Warna. Ubah di sini, semua tampilan ikut berubah ===== */
+:root {
+  --page: #e9e5da;
+  --bg: #f6f3eb;
+  --card: #fefcf6;
+  --card2: #fefcf5;
+  --field: #fefcf6;
+  --line: #4a4f4d;
+  --dark: #19343b;
+  --green: #3e8f72;
+  --green-dark: #286e55;
+  --mint: #dcefe6;
+  --ink: #17252a;
+  --muted: #718087;
+  --seg: #e9e6dc;
+}
+/* Tema gelap: dipasang lewat script.js (body data-tema="dark") */
+body[data-tema="dark"] {
+  --page: #0c1113;
+  --bg: #12191b;
+  --card: #1c2a2e;
+  --card2: #1c2a2e;
+  --field: #223136;
+  --line: #6b7a76;
+  --dark: #2a4a52;
+  --mint: #264a3d;
+  --ink: #eef3ef;
+  --muted: #9fb0ab;
+  --seg: #223136;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--ink); font-family: 'Patrick Hand', sans-serif; font-size: 14px; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+input, select, textarea { font: inherit; color: var(--ink); }
+.hidden { display: none !important; }
+
+.phone { position: relative; max-width: 393px; min-height: 100vh; margin: 0 auto; background: var(--bg); }
+.screen { display: flex; flex-direction: column; gap: 12px; min-height: 100vh; padding: 26px 24px 110px; }
+
+/* Class yang dipakai berulang */
+.kalam { font-family: 'Kalam', cursive; font-weight: 700; }
+.label { font-family: 'Inter', sans-serif; font-weight: 600; }
+.muted { color: var(--muted); }
+.muted-2 { color: #71808a; }
+.small { font-size: 11px; }
+.small-10 { font-size: 10px; }
+.light { color: #c5d4d2; }
+h2.kalam { font-size: 21px; }
+.title { font-size: 25px; }
+.desc { font-size: 15px; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--card); border: 1.15px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.title-row { display: flex; justify-content: space-between; align-items: center; }
+.link, .link-btn { color: var(--green); font-size: 12px; }
+.link-btn { font-size: 13px; }
+.back { align-self: flex-start; }
+.danger { color: #c75a5f; align-self: center; }
+.close { font-size: 24px; color: var(--muted); width: 28px; }
+.line { border: none; border-top: 1px solid var(--line); opacity: .3; }
+.error { color: #c75a5f; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; min-height: 0; }
+.error:empty { display: none; }
+
+/* Tombol */
+.btn { height: 52px; border-radius: 14px; font-size: 14px; }
+.btn-dark { background: var(--dark); color: #fff; border: 1.15px solid var(--line); }
+.btn-light { height: 50px; border: 1px solid var(--line); color: var(--ink); }
+.btn-danger {
+  background: #fff3f3;
+  color: #c75a5f;
+  border: 1.15px solid #c75a5f;
+}
+.dashed { border-style: dashed; }
+.small-btn { height: 46px; border-radius: 12px; }
+
+/* Splash & Login */
+.splash { align-items: center; justify-content: center; gap: 6px; padding-bottom: 26px; }
+.splash-logo { width: 150px; height: 150px; object-fit: cover; }
+.splash-name { font-size: 32px; }
+.logo { width: 94px; height: 94px; object-fit: cover; margin-left: -18px; }
+.top-row { display: flex; justify-content: space-between; align-items: center; }
+.login-intro { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.eyebrow { color: var(--green); font-size: 11px; }
+.login-intro h1 { font-size: 34px; line-height: 1.3; }
+.login-box { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+
+/* Form */
+.field-label { color: var(--muted); font-size: 10px; margin-top: 4px; }
+.field {
+  width: 100%; padding: 0 12px; min-height: 38px;
+  background: var(--field); border: .9px solid var(--line); border-radius: 9px; font-size: 14px;
+}
+.field.big { min-height: 44px; }
+.screen > .field { border-radius: 14px; min-height: 56px; padding: 0 16px; font-size: 15px; }
+textarea.field { padding: 8px 12px; resize: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 9px 10px; }
+.chip {
+  display: flex; align-items: center; gap: 6px; padding: 0 9px; height: 32px;
+  border: .85px solid var(--line); border-radius: 9px; font-size: 12px; color: #17252a;
+}
+.chip.selected { outline: 2px solid var(--green); outline-offset: 1px; }
+.chip .x { margin-left: 4px; font-size: 13px; }
+.chip-add { align-self: flex-start; height: 28px; padding: 0 9px; border: .9px solid var(--line); border-radius: 9px; font-size: 11px; background: var(--card); }
+.add-row { display: flex; gap: 8px; }
+.add-save { width: 90px; height: 38px; border-radius: 9px; }
+.swatch-row { display: flex; gap: 10px; }
+.swatch { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); }
+.swatch.selected { outline: 2px solid var(--green); outline-offset: 2px; }
+.icon-row { display: flex; gap: 10px; }
+.icon-pick { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 0; background: var(--card); border: 1.15px solid var(--line); border-radius: 14px; }
+.icon-pick.selected { background: var(--mint); border-color: var(--green); }
+.icon-pick b { font-size: 20px; font-weight: 400; }
+.pick-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.pick-day { height: 30px; border-radius: 8px; font-size: 12px; border: 1px solid transparent; }
+.pick-day.selected { background: var(--green-dark); color: #fff; }
+
+/* Segmented control & tab */
+.seg { display: flex; gap: 4px; padding: 3px 4px; background: var(--seg); border: .8px solid var(--line); border-radius: 10px; }
+.seg button { flex: 1; height: 24px; border-radius: 7px; font-size: 11px; background: var(--card); color: var(--line); }
+.seg button.active { background: var(--dark); color: #fff; }
+.tabs { display: flex; gap: 6px; padding: 2px; height: 40px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; }
+.tab { flex: 1; border-radius: 9px; font-size: 12px; color: #71808a; border: 1px solid transparent; }
+.tab.active { background: var(--mint); border-color: var(--green); color: var(--green); }
+
+/* Kartu ringkasan berwarna */
+.summary { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1.15px solid var(--line); border-radius: 18px; color: #17252a; }
+.summary-amount { font-size: 28px; }
+.lilac { background: #dcd7f7; }
+.mintbg { background: #bce8d5; color: #19343b; }
+.yellow { background: #f2e7b5; }
+
+/* Beranda */
+.home-header { display: flex; justify-content: space-between; align-items: center; }
+.greet { font-size: 22px; margin-top: 3px; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; background: #d9d2f5; }
+.big-avatar { width: 54px; height: 54px; flex-shrink: 0; }
+.balance { display: flex; flex-direction: column; gap: 8px; background: var(--dark); color: #fff; border: 1.15px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.balance-top, .row { display: flex; justify-content: space-between; align-items: center; }
+.row .right { text-align: right; }
+.balance-amount { font-size: 30px; }
+.income { color: #bce8d5; }
+.expense { color: #f0b8bc; }
+.heading { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.wallet-picker { display: flex; gap: 9px; padding: 11px; }
+.wallet { flex: 1; display: flex; gap: 10px; align-items: flex-start; text-align: left; min-height: 72px; padding: 11px; background: var(--card); border: 1.15px solid var(--line); border-radius: 14px; }
+.wallet.selected { background: var(--mint); border-color: var(--green); }
+.wallet-icon { font-size: 19px; }
+.wallet-info { display: flex; flex-direction: column; gap: 4px; }
+.wallet-name { font-size: 14px; }
+.wallet-balance { font-size: 15px; }
+.targets { display: flex; gap: 12px; }
+.target { flex: 1; display: flex; flex-direction: column; gap: 8px; color: #17252a; text-align: left; }
+.target .muted { color: #4d5d62; }
+.target-amount { font-size: 18px; }
+
+/* Kalender */
+.calendar { background: var(--card2); border: 1.1px solid var(--line); border-radius: 16px; padding: 8px 11px 14px; }
+.cal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.cal-title { font-family: 'Inter', sans-serif; font-size: 11px; }
+.cal-arrows button { font-size: 18px; width: 30px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 10px; }
+.cal-days { row-gap: 7px; margin-top: 8px; font-family: 'Inter', sans-serif; }
+.day { display: grid; place-items: center; width: 20px; height: 20px; margin: 0 auto; border-radius: 50%; }
+.day.due { background: var(--mint); border: 1px solid var(--green); color: var(--green); }
+.day.today { background: var(--green-dark); color: #fff; }
+
+/* Tagihan, statistik, target */
+.item { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.item-top { display: flex; justify-content: space-between; align-items: center; font-family: 'Inter', sans-serif; font-weight: 600; }
+.item-name { font-size: 13px; }
+.item-date { font-size: 11px; opacity: .8; }
+.item-amount { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; }
+.item-amount.big22 { font-size: 22px; }
+.item-del { font-size: 11px; color: var(--muted); }
+.bar { height: 9px; border-radius: 99px; background: rgba(113,128,135,.18); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; }
+.empty { text-align: center; padding: 22px 10px; }
+
+/* Dompet & akun */
+.wallet-card { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.wallet-card.selected { background: var(--mint); border-color: var(--green); }
+.wallet-card .wallet-icon { font-size: 22px; }
+.wallet-card .grow { flex: 1; }
+.wallet-card .edit { color: var(--green); font-size: 12px; }
+.profile-row { display: flex; align-items: center; gap: 14px; }
+.profile-info { display: flex; flex-direction: column; gap: 3px; }
+.menu-list { padding: 4px 16px; }
+.menu-item { display: flex; justify-content: space-between; width: 100%; padding: 14px 0; font-size: 14px; border-bottom: 1px solid rgba(113,128,135,.25); }
+.menu-item:last-child { border-bottom: none; }
+.menu-state { color: var(--green); font-size: 12px; }
+.logout { color: #c75a5f; text-align: left; width: 100%; }
+
+/* Menu bawah */
+.bottom-nav {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 5;
+  width: min(345px, calc(100vw - 48px)); height: 58px;
+  display: flex; justify-content: space-between; align-items: center; padding: 0 10px;
+  background: var(--card); border: 1.15px solid var(--line); border-radius: 18px;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 58px; padding: 4px 0; border-radius: 12px; color: var(--muted); }
+.nav-item.active { background: var(--mint); color: var(--green); }
+.nav-icon { font-size: 18px; line-height: 1; }
+.nav-text { font-size: 11px; }
+.nav-plus { width: 44px; height: 44px; border-radius: 22px; background: var(--green); color: #fff; font-size: 28px; line-height: 1; border: 1.5px solid var(--line); }
+
+/* Pop-up */
+.overlay {
+  position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center; background: rgba(23,37,42,.48);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+  backdrop-filter: blur(0);
+}
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease, visibility 0s;
+  backdrop-filter: blur(2px);
+}
+.sheet {
+  position: relative; display: flex; flex-direction: column; gap: 7px;
+  width: min(393px, 100%); max-height: 92vh; overflow-y: auto;
+  padding: 30px 40px 28px; background: var(--card); border: 1.15px solid var(--line); border-radius: 28px 28px 0 0;
+  opacity: 0;
+  transform: translateY(28px) scale(.985);
+  will-change: transform, opacity;
+  transition:
+    transform 320ms cubic-bezier(.22, 1, .36, 1),
+    opacity 220ms ease;
+}
+.sheet.sheet-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.overlay.closing .sheet.sheet-open {
+  opacity: 0;
+  transform: translateY(24px) scale(.985);
+}
+.handle { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 73px; height: 5px; border-radius: 99px; background: #d5d8d3; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; min-height: 34px; }
+.sheet-head.center h2 { text-align: center; }
+.sheet h2 { font-size: 24px; }
+.saldo-head { display: flex; align-items: center; gap: 10px; }
+.saldo-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #bce8d5; color: #286e55; font-size: 20px; }
+.saldo-sum { display: flex; flex-direction: column; gap: 8px; }
+.saldo-actions {
+  display: grid;
+  grid-template-columns: 1fr 0.72fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); z-index: 20; padding: 10px 16px; border-radius: 12px; background: var(--dark); color: #fff; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; }
+
+/* Tampilan awal masuk dengan email */
+.email-screen {
+  gap: 0;
+  padding: 34px 16px 40px;
+  background: #fbf9f3;
+}
+.email-top {
+  align-items: center;
+  margin-bottom: 48px;
+}
+.email-brand {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  color: #4d5f5d;
+}
+.email-brand img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+.brand-bag { display: none; }
+.brand-mini {
+  position: absolute;
+  bottom: 11px;
+  font-family: 'Kalam', cursive;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7a6b45;
+}
+.email-back {
+  color: var(--green);
+  font-size: 11px;
+  padding: 8px 0;
+}
+.email-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.email-intro {
+  gap: 7px;
+  margin: 0 0 18px;
+}
+.email-intro h1 {
+  font-size: 31px;
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+.email-intro .desc {
+  font-family: 'Patrick Hand', sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  max-width: 330px;
+}
+.email-field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.email-field-wrap .field-label {
+  margin: 0;
+  font-size: 10px;
+}
+.email-field {
+  height: 48px;
+  min-height: 48px;
+  border: 1.15px solid #777f7d;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: #fff;
+  font-size: 13px;
+}
+.email-hint {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  font-family: 'Patrick Hand', sans-serif;
+  font-size: 10px;
+}
+.email-submit {
+  height: 52px;
+  border-radius: 10px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.email-note {
+  font-family: 'Patrick Hand', sans-serif;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* Pop-up detail & edit transaksi statistik */
+.transaction-detail,
+.transaction-edit {
+  max-height: 88vh;
+  padding: 28px 24px 24px;
+  border-radius: 22px 22px 0 0;
+}
+.detail-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: var(--dark);
+  color: #fff;
+}
+.detail-hero .field-label { color: #c5d4d2; }
+.detail-amount { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 600; }
+.detail-desc { color: #c5d4d2; font-size: 12px; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.detail-field {
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  font-size: 13px;
+}
+.detail-field .field-label { margin: 0; }
+.detail-wide { grid-column: 1 / -1; }
+.detail-actions,
+.edit-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.detail-actions .btn { width: 100%; }
+.edit-amount-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid #dfbd53;
+  border-radius: 11px;
+  background: #fff7cf;
+  color: #17252a;
+}
+.edit-amount-wrap .field-label { color: #7d744e; margin: 0; }
+.edit-rupiah {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+.edit-rupiah input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #17252a;
+  font-family: 'Inter', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+.edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.edit-grid > div,
+.transaction-edit > div:not(.sheet-head):not(.seg):not(.detail-actions):not(.handle) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.edit-chips { gap: 7px; }
+.edit-chips .chip { height: 34px; flex: 1 1 30%; justify-content: center; }
+.edit-actions { grid-template-columns: 1fr 1.4fr; }
+
+/* Animasi splash pembuka */
+.splash-brand {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+  animation: splashFadeIn .55s ease-out both;
+}
+.splash-brand img {
+  width: 116px;
+  height: 116px;
+  object-fit: contain;
+}
+.splash-brand .brand-bag { display: none; }
+.splash-brand .brand-mini {
+  bottom: 24px;
+  font-size: 24px;
+  color: #7a6b45;
+}
+.splash-name {
+  animation: splashFadeIn .55s .12s ease-out both;
+}
+.splash.leaving {
+  animation: splashFadeOut .25s ease-in both;
+}
+@keyframes splashFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes splashFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-brand,
+  .splash-name,
+  .splash.leaving { animation: none; }
+}
+
+/* Font default sistem untuk tampilan yang konsisten di web, Vercel, dan APK. */
+body,
+button,
+input,
+select,
+textarea,
+.kalam,
+.label,
+.error,
+.cal-title,
+.cal-days,
+.item-top,
+.item-amount,
+.toast,
+.brand-mini,
+.email-intro .desc,
+.email-hint,
+.email-note,
+.detail-amount,
+.edit-rupiah,
+.edit-rupiah input {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+body,
+.kalam,
+.label {
+  font-weight: 400;
+}
+
+/* Kontras mode gelap: layar login, field, chip, dan kartu tidak boleh tetap terang. */
+body[data-tema="dark"] .email-screen {
+  background: var(--bg);
+}
+
+body[data-tema="dark"] .email-field {
+  background: var(--field);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+body[data-tema="dark"] .chip,
+body[data-tema="dark"] .chip-add,
+body[data-tema="dark"] .icon-pick,
+body[data-tema="dark"] .wallet,
+body[data-tema="dark"] .detail-field,
+body[data-tema="dark"] .tabs,
+body[data-tema="dark"] .seg {
+  color: var(--ink);
+}
+
+body[data-tema="dark"] .chip,
+body[data-tema="dark"] .chip-add,
+body[data-tema="dark"] .icon-pick,
+body[data-tema="dark"] .detail-field {
+  background: var(--field);
+}
+
+body[data-tema="dark"] .icon-pick.selected,
+body[data-tema="dark"] .wallet.selected,
+body[data-tema="dark"] .wallet-card.selected,
+body[data-tema="dark"] .tab.active {
+  background: var(--mint);
+  color: var(--green);
+}
+
+body[data-tema="dark"] .seg button {
+  background: var(--field);
+  color: var(--ink);
+}
+
+body[data-tema="dark"] .seg button.active {
+  background: var(--dark);
+  color: #fff;
+}
+
+body[data-tema="dark"] .muted-2,
+body[data-tema="dark"] .tab,
+body[data-tema="dark"] .nav-item {
+  color: var(--muted);
+}
+
+body[data-tema="dark"] .bottom-nav,
+body[data-tema="dark"] .sheet,
+body[data-tema="dark"] .overlay {
+  border-color: var(--line);
+}
+
+body[data-tema="dark"] .target,
+body[data-tema="dark"] .summary,
+body[data-tema="dark"] .edit-amount-wrap {
+  color: #17252a;
+}
+
+body[data-tema="dark"] .target .muted {
+  color: #4d5d62;
+}
+
+body[data-tema="dark"] .wallet.selected,
+body[data-tema="dark"] .wallet-card.selected,
+body[data-tema="dark"] .icon-pick.selected {
+  background: #345b55;
+  color: #ffffff;
+  border-color: #83b6a4;
+}
+
+body[data-tema="dark"] .wallet.selected .wallet-icon,
+body[data-tema="dark"] .wallet-card.selected .wallet-icon {
+  color: #d9eee5 !important;
+}
+
+body[data-tema="dark"] .wallet.selected .muted,
+body[data-tema="dark"] .wallet-card.selected .muted {
+  color: #d9eee5;
+}
+
+body[data-tema="dark"] .nav-item.active {
+  background: #345b55;
+  color: #d9eee5;
+}
+
+body[data-tema="dark"] .link,
+body[data-tema="dark"] .link-btn,
+body[data-tema="dark"] .edit,
+body[data-tema="dark"] .menu-state {
+  color: #a9d5c4;
+}
+
+/* Kontras tinggi untuk semua teks/placeholder dalam popup mode gelap. */
+body[data-tema="dark"] .sheet,
+body[data-tema="dark"] .sheet h2,
+body[data-tema="dark"] .sheet h3,
+body[data-tema="dark"] .sheet p,
+body[data-tema="dark"] .sheet span,
+body[data-tema="dark"] .sheet .field-label,
+body[data-tema="dark"] .sheet .muted {
+  color: var(--ink);
+}
+
+body[data-tema="dark"] .sheet .field,
+body[data-tema="dark"] .sheet input,
+body[data-tema="dark"] .sheet textarea,
+body[data-tema="dark"] .sheet select {
+  background: var(--field);
+  color: #f4f7f5;
+  border-color: #6f817d;
+  -webkit-text-fill-color: #f4f7f5;
+}
+
+body[data-tema="dark"] .sheet input::placeholder,
+body[data-tema="dark"] .sheet textarea::placeholder {
+  color: #b4c2be;
+  opacity: 1;
+  -webkit-text-fill-color: #b4c2be;
+}
+
+body[data-tema="dark"] .sheet select option {
+  background: var(--field);
+  color: #f4f7f5;
+}
+
+body[data-tema="dark"] .chip {
+  color: #17252a !important;
+}
+
+body[data-tema="dark"] .chip.selected {
+  color: #17252a !important;
+  outline: 2px solid #b9dfcf;
+}
+
+body[data-tema="dark"] .chip-add {
+  color: #eef3ef !important;
+  background: #223136;
+  border-color: #6f817d;
+}
+
+body[data-tema="dark"] .seg button {
+  color: #eef3ef;
+}
+
+body[data-tema="dark"] .seg button.active {
+  color: #ffffff;
+}
+
+body[data-tema="dark"] .close {
+  color: #dce8e4;
+}
+
+body[data-tema="dark"] .detail-hero,
+body[data-tema="dark"] .detail-hero .detail-desc,
+body[data-tema="dark"] .detail-hero .field-label {
+  color: #eef3ef;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .sheet,
+  .splash-brand,
+  .splash-name,
+  .splash.leaving {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
+
+/* Drag and expanded sheet styles */
+.sheet {
+  padding: 30px 40px 28px;
+}
+
+.sheet.dragging {
+  opacity: 0.9;
+  transform: translateY(4px) scale(1);
+}
+
+.sheet.expanded {
+  border-radius: 28px;
+  height: 100vh;
+  max-height: none;
+  padding: 40px 24px 32px;
+}
+
+.sheet.expanded .handle {
+  display: none;
+}
+
+.sheet.expanded .sheet-head {
+  display: none;
+}
+
+.sheet.expanded .saldo-head {
+  margin-bottom: 24px;
+}
+
+.sheet.expanded .detail-grid {
+  grid-template-columns: 1fr;
+}
+
+.sheet.expanded .detail-field {
+  border: none;
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.sheet.expanded .edit-actions {
+  grid-template-columns: 1fr;
+}
+
+.sheet.expanded .edit-actions .btn {
+  width: 100%;
+}
+
+.sheet.expanded .close {
+  display: block;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sheet.expanded .close:hover {
+  color: var(--green);
+}
+
+.sheet.expanded .saldo-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+}
+
+.sheet.expanded .saldo-sum {
+  font-size: 32px;
+}
+
+.sheet.expanded .detail-hero {
+  padding: 18px 16px;
+  border-radius: 12px;
+}
+
+.sheet.expanded .detail-desc {
+  display: none;
+}
+
+.sheet.expanded .field-label {
+  display: none;
+}
+
+.sheet.expanded .muted {
+  display: none;
+}
+
+.sheet.expanded .item {
+  padding: 12px 0;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.sheet.expanded .target .muted {
+  color: #4d5d62;
+}
+
+.sheet.expanded .target-amount {
+  font-size: 20px;
+}
+
+.sheet.expanded .calendar {
+  display: none;
+}
+
+.sheet.expanded .item {
+  display: block;
+}
+
+.sheet.expanded .item-name {
+  font-size: 14px;
+}
+
+.sheet.expanded .item-date {
+  display: none;
+}
+
+.sheet.expanded .item-amount {
+  font-size: 18px;
+}
+
+.sheet.expanded .bar {
+  height: 6px;
+}
+
+.sheet.expanded .bar-fill {
+  border-radius: 6px;
+}
+
+.sheet.expanded .empty {
+  padding: 40px 10px;
+}
+
+.sheet.expanded .wallet-card {
+  padding: 12px 16px;
+}
+
+.sheet.expanded .wallet-card.selected {
+  background: var(--mint);
+  border-color: var(--green);
+}
+
+.sheet.expanded .wallet-icon {
+  font-size: 22px;
+}
+
+.sheet.expanded .wallet-info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet.expanded .wallet-name {
+  font-size: 16px;
+}
+
+.sheet.expanded .wallet-balance {
+  font-size: 18px;
+}
+
+.sheet.expanded .targets {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sheet.expanded .target {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
